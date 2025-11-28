@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>@LORENZO</title>
+<link rel="icon" href="vike.png" type="image/x-icon" />
+<meta name="description" content="Gamer | Developer | Tunisia" />
+<style>
+:root{
+  --bg-overlay: rgba(0,0,0,0.45);
+  --accent: #6e6e6e;
+  --card-bg: rgba(255,255,255,0.03);
+  --card-border: rgba(255,255,255,0.06);
+  --radius: 18px;
+  --max-width: 720px;
+  --glass-blur: 8px;
+  --text-color: #eaeaea;
+}
+
+html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:#111; color:var(--text-color)}
+
+/* Background */
+.bg-wrap{position:fixed;inset:0;z-index:0;overflow:hidden}
+.bg-wrap img, .bg-wrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(0px) saturate(1.03);transform:scale(1.03)}
+.bg-overlay{position:fixed;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.55));mix-blend-mode:multiply;z-index:1}
+
+/* Cursor: professional dual-layer cursor (inner dot + outer ring + halo) */
+.cursor-dot{
+  position:fixed;pointer-events:none;z-index:99999;left:0;top:0;
+  width:18px;height:18px;border-radius:50%;transform:translate(-50%,-50%) scale(1);
+  background:radial-gradient(circle at 40% 35%, rgba(255,255,255,0.9), rgba(255,255,255,0.3) 10%, rgba(255,255,255,0) 30%), rgba(255,255,255,0.02);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.6), 0 0 30px rgba(0,200,255,0.06) inset;
+  transition: transform .18s cubic-bezier(.2,.9,.3,1), box-shadow .2s ease, opacity .2s ease;
+  -webkit-transform: translate3d(0,0,0);
+}
+.cursor-dot::before{
+  /* outer ring */
+  content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;
+  border:1px solid rgba(0,200,255,0.12);box-shadow:0 8px 28px rgba(0,200,255,0.06);opacity:0.9;transition:all .22s ease;
+}
+.cursor-dot::after{
+  /* soft halo */
+  content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;
+  background: radial-gradient(circle, rgba(0,200,255,0.08), rgba(0,0,0,0));filter:blur(10px);opacity:0.6;transition:opacity .25s ease;
+}
+.cursor-dot.hover{ transform:translate(-50%,-50%) scale(1.6); }
+.cursor-dot.hover::before{ transform:translate(-50%,-50%) scale(1.05); box-shadow:0 18px 50px rgba(0,200,255,0.18); }
+.cursor-dot.click{ animation: cursorClick 420ms cubic-bezier(.2,.9,.3,1); }
+@keyframes cursorClick{ 0%{ transform:translate(-50%,-50%) scale(1.6) } 60%{ transform:translate(-50%,-50%) scale(0.9) } 100%{ transform:translate(-50%,-50%) scale(1.2) } }
+
+/* Layout */
+.wrap{position:relative;z-index:5;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:36px}
+.card{width:100%;max-width:var(--max-width);background:var(--card-bg);border-radius:var(--radius);padding:28px;box-sizing:border-box;border:1px solid var(--card-border);backdrop-filter: blur(var(--glass-blur));box-shadow:0 10px 40px rgba(0,0,0,0.6);display:flex;gap:18px;align-items:center}
+@media (max-width:640px){.card{flex-direction:column;text-align:center;padding:20px}}
+    .avatar{
+      width:128px;
+      height:128px;
+      flex:0 0 128px;
+      border-radius:50%;
+      overflow:hidden;
+      border:4px solid rgba(255,255,255,0.06);
+      box-sizing:border-box;
+      position:relative;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.005));
+      transition:transform .45s cubic-bezier(.2,.9,.3,1);
+      will-change:transform, box-shadow;
+      animation: avatarPulse 4s ease-in-out infinite;
+    }
+    .avatar::after{
+      /* subtle moving shine overlay */
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: linear-gradient(120deg, rgba(255,255,255,0.06), rgba(255,255,255,0) 30%);
+      mix-blend-mode: screen;
+      pointer-events: none;
+      transform: translateX(-40%);
+      animation: avatarShine 6s linear infinite;
+      z-index: 2;
+      filter: blur(4px);
+      opacity: 0.95;
+    }
+    .avatar img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      border-radius:50%;
+      position:relative;
+      z-index:1;
+      transition: transform .45s cubic-bezier(.2,.9,.3,1);
+    }
+    .avatar:hover{ transform: translateY(-6px) scale(1.02); box-shadow: 0 18px 40px rgba(0,0,0,0.6), 0 6px 20px rgba(255,0,0,0.04); }
+    .avatar:hover img{ transform: scale(1.04) rotate(-1deg); }
+
+    @keyframes avatarPulse{
+      0%{ box-shadow: 0 8px 24px rgba(0,0,0,0.35); }
+      50%{ box-shadow: 0 14px 36px rgba(0,0,0,0.45); }
+      100%{ box-shadow: 0 8px 24px rgba(0,0,0,0.35); }
+    }
+    @keyframes avatarShine{
+      0%{ transform: translateX(-40%); }
+      50%{ transform: translateX(40%); }
+      100%{ transform: translateX(-40%); }
+    }
+.meta{flex:1;display:flex;flex-direction:column;gap:8px}
+
+/* Username animation - Dark Knight theme */
+.username{
+  position: relative;
+  font-weight:700;
+  font-size:40px;
+  letter-spacing:0.8px;
+  color: transparent;
+  background: linear-gradient(90deg, #111 0%, #ff0000 50%, #330000 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  z-index: 2;
+  animation: darkKnightGlow 2s linear infinite alternate;
+}
+.username::before{
+  content: "";
+  position: absolute;
+  left: -12%;
+  right: -12%;
+  top: -40%;
+  bottom: -40%;
+  background: radial-gradient(closest-side at 20% 30%, rgba(255,0,0,0.12), transparent 12%),
+              radial-gradient(closest-side at 80% 70%, rgba(180,0,0,0.08), transparent 18%),
+              linear-gradient(90deg, rgba(50,0,0,0.02), rgba(80,0,0,0.06));
+  filter: blur(14px) saturate(1.05);
+  opacity: 0.9;
+  mix-blend-mode: screen;
+  transform: translateX(0) scale(1.05);
+  animation: smokeFlow 8s linear infinite;
+  z-index:1;
+  pointer-events:none;
+}
+@keyframes smokeFlow{
+  0% { transform: translateX(-18%) translateY(0) scale(1.03); opacity:0.95 }
+  50% { transform: translateX(18%) translateY(-6%) scale(1.12); opacity:0.75 }
+  100% { transform: translateX(-18%) translateY(0) scale(1.03); opacity:0.95 }
+}
+@keyframes darkKnightGlow{
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.desc{opacity:0.9;font-weight:500;font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.link-btn{ position:relative;display:inline-flex;align-items:center;gap:12px;padding:12px 18px;border-radius:14px;background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%);border:1.5px solid rgba(255,255,255,0.08);color:var(--text-color);text-decoration:none;font-weight:700;transition:all .3s cubic-bezier(0.34, 1.56, 0.64, 1);backdrop-filter: blur(10px);overflow:hidden;will-change:transform, box-shadow;opacity:0;transform: translateY(8px) scale(0.95);cursor:pointer; }
+.link-btn.entered{opacity:1;transform:none}
+.link-btn:hover{ transform: translateY(-4px) scale(1.05); border-color: rgba(255,255,255,0.15); background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.04) 100%); box-shadow: 0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.1); }
+.link-btn:active{transform:translateY(-2px) scale(1.03)}
+.link-icon{width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 24px}
+.link-icon img{width:100%;height:100%;display:block;object-fit:contain;border-radius:6px}
+.link-btn.discord .link-icon{width:28px;height:28px;flex:0 0 28px}
+.link-btn.steam .link-icon{width:26px;height:26px;flex:0 0 26px}
+/* Discord button styles */
+.link-btn.discord{ background: linear-gradient(135deg, rgba(88, 101, 242, 0.15) 0%, rgba(88, 101, 242, 0.08) 100%); border-color: rgba(88, 101, 242, 0.25); }
+.link-btn.discord:hover{ background: linear-gradient(135deg, rgba(88, 101, 242, 0.3) 0%, rgba(88, 101, 242, 0.15) 100%); border-color: rgba(88, 101, 242, 0.5); box-shadow: 0 0 20px rgba(88, 101, 242, 0.4), 0 8px 32px rgba(88, 101, 242, 0.2), inset 0 1px 0 rgba(255,255,255,0.1); color: #5865F2; }
+/* Steam button styles */
+.link-btn.steam{ background: linear-gradient(135deg, rgba(0, 100, 150, 0.15) 0%, rgba(0, 100, 150, 0.08) 100%); border-color: rgba(0, 100, 150, 0.25); }
+.link-btn.steam:hover{ background: linear-gradient(135deg, rgba(0, 100, 150, 0.3) 0%, rgba(0, 100, 150, 0.15) 100%); border-color: rgba(0, 100, 150, 0.5); box-shadow: 0 0 20px rgba(0, 150, 200, 0.4), 0 8px 32px rgba(0, 150, 200, 0.2), inset 0 1px 0 rgba(255,255,255,0.1); color: #00BFFF; }
+/* Pulse animation for buttons */
+@keyframes buttonPulse{ 0%, 100%{box-shadow: 0 0 10px rgba(88, 101, 242, 0.3), inset 0 1px 0 rgba(255,255,255,0.1)} 50%{box-shadow: 0 0 20px rgba(88, 101, 242, 0.5), inset 0 1px 0 rgba(255,255,255,0.1)} }
+.link-btn.discord:hover{animation:buttonPulse 2s ease-in-out infinite}
+@keyframes steamPulse{ 0%, 100%{box-shadow: 0 0 10px rgba(0, 150, 200, 0.3), inset 0 1px 0 rgba(255,255,255,0.1)} 50%{box-shadow: 0 0 20px rgba(0, 150, 200, 0.5), inset 0 1px 0 rgba(255,255,255,0.1)} }
+.link-btn.steam:hover{animation:steamPulse 2s ease-in-out infinite}
+.ripple{position:absolute;border-radius:50%;transform:scale(0);background:rgba(255,255,255,0.15);animation:rippleAnim 700ms cubic-bezier(0.4, 0, 0.2, 1);pointer-events:none}
+@keyframes rippleAnim{ to { transform:scale(8); opacity:0 } }
+.small{margin-top:10px;color:rgba(255,255,255,0.5);font-size:13px}
+.enter-overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:6}
+.enter-btn{padding:18px 26px;border-radius:999px;background:transparent;border:2px solid rgba(255,255,255,0.06);color:var(--text-color);font-weight:700;font-size:20px;backdrop-filter: blur(4px);cursor:pointer}
+.floating{position:fixed;left:20px;bottom:20px;color:rgba(255,255,255,0.75);z-index:6}
+.mute-btn{position:fixed;left:12px;top:12px;z-index:9999;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;background:rgba(0,0,0,0.45);border:1px solid rgba(255,255,255,0.06);color:var(--text-color);cursor:pointer;backdrop-filter: blur(6px);font-size:18px}
+.mute-btn.muted{opacity:0.8}
+.animate-letter { display: inline-block; animation: bounce 0.6s ease-in-out; }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+/* Discord status block */
+.discord-status { display:flex; align-items:center; gap:10px; margin-top:6px; font-weight:800; font-size:14px; letter-spacing:1px; text-transform:uppercase; }
+.discord-dot { width:12px; height:12px; border-radius:50%; border:2px solid rgba(255,255,255,0.06); box-shadow:0 4px 14px rgba(0,0,0,0.6) inset; flex:0 0 12px; }
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<!-- mute button -->
+<button id="muteBtn" class="mute-btn" aria-pressed="false" title="Mute / Unmute"><span id="muteIcon">🔊</span></button>
+<!-- background -->
+<div class="bg-wrap" id="bgWrap">
+  <img id="bgImage" src="" alt="background image">
+  <video id="bgVideo" autoplay muted loop playsinline style="display:none"></video>
+  <div class="bg-overlay"></div>
+</div>
+<!-- custom cursor -->
+<div class="cursor-dot" id="cursorDot"></div>
+<!-- click to enter overlay -->
+<div class="enter-overlay" id="enterOverlay">
+  <button class="enter-btn" id="enterBtn">click to enter...</button>
+</div>
+<main class="wrap">
+<section class="card" id="profileCard" style="opacity:0;transform:translateY(10px);transition:all .6s ease">
+<div class="avatar">
+<img id="avatarImg" src="" alt="profile picture">
+</div>
+<div class="meta">
+<div>
+<div class="username" id="username">LORENZO</div>
+<div class="discord-status" id="discordStatusBlock">
+<div id="discordDot" class="discord-dot" style="background:#747f8d"></div>
+<div id="discordText">LOADING</div>
+</div>
+<div class="desc" id="description">Gamer | Developer | Tunisia</div>
+</div>
+<div class="links" id="linksContainer"></div>
+</div>
+</section>
+</main>
+<div class="floating" id="viewsBadge">👁️ 0</div>
+<audio id="bgAudio" loop>
+<source src="background-audio.mp3" type="audio/mpeg">
+</audio>
+<script>
+// -------- CONFIG (edit these) --------
+const CONFIG = {
+  username: 'LORENZO',
+  description: 'Gamer | Developer | Tunisia',
+  profilePic: 'wallpaperflare.com_wallpaper.jpg',
+  backgroundVideo: 'knight.mp4',
+  backgroundImage: 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=1600&q=60',
+  links: [
+    { title: 'Discord', url: 'http://discordapp.com/users/1351596550337466429' },
+    { title: 'Steam', url: 'https://s.team/p/jwtg-nnfv/CHKDRHCH' },
+  ],
+  discordId: '1351596550337466429'
+};
+// -------- cached elements --------
+const usernameEl = document.getElementById('username');
+const descEl = document.getElementById('description');
+const avatarImg = document.getElementById('avatarImg');
+const bgImage = document.getElementById('bgImage');
+const bgVideo = document.getElementById('bgVideo');
+const linksContainer = document.getElementById('linksContainer');
+const muteBtn = document.getElementById('muteBtn');
+const muteIcon = document.getElementById('muteIcon');
+const enterOverlay = document.getElementById('enterOverlay');
+const enterBtn = document.getElementById('enterBtn');
+const profileCard = document.getElementById('profileCard');
+const cursorDot = document.getElementById('cursorDot');
+const viewsBadge = document.getElementById('viewsBadge');
+const bgAudio = document.getElementById('bgAudio');
+
+// -------- fill simple values --------
+usernameEl.innerHTML = '';
+CONFIG.username.split('').forEach((letter, index) => {
+  const span = document.createElement('span');
+  span.className = 'animate-letter';
+  span.textContent = letter;
+  span.style.animationDelay = (index * 0.06) + 's';
+  usernameEl.appendChild(span);
+});
+descEl.textContent = CONFIG.description;
+avatarImg.src = CONFIG.profilePic || avatarImg.src;
+// Defer loading/starting background until the user clicks Enter
+try{ bgImage.style.display = 'none'; }catch(e){}
+try{ bgVideo.style.display = 'none'; }catch(e){}
+
+// -------- mute button (persist preference) --------
+function setMutedState(muted){
+  if (bgVideo) try { bgVideo.muted = !!muted; } catch(e){}
+  if (bgAudio) try { bgAudio.muted = !!muted; } catch(e){}
+  muteBtn.classList.toggle('muted', !!muted);
+  muteBtn.setAttribute('aria-pressed', !!muted);
+  muteIcon.textContent = !!muted ? '🔇' : '🔊';
+  try{ localStorage.setItem('profile_muted', !!muted ? '1' : '0'); }catch(e){}
+}
+const storedMuted = localStorage.getItem('profile_muted');
+setMutedState(storedMuted === '1');
+muteBtn.addEventListener('click', ()=>{
+  const nowMuted = !(muteBtn.classList.contains('muted'));
+  setMutedState(nowMuted);
+  try{ if (bgVideo) bgVideo.play().catch(()=>{}); if (bgAudio) bgAudio.play().catch(()=>{}); }catch(e){}
+});
+
+// -------- simple page view counter (local) --------
+const viewsKey = 'profile_views_' + (CONFIG.username||'profile').toLowerCase();
+let views = Number(localStorage.getItem(viewsKey) || 0) + 1;
+localStorage.setItem(viewsKey, views);
+viewsBadge.textContent = '👁️ ' + views;
+
+// -------- build link buttons --------
+function iconForTitle(t){
+  const s = t ? t.toLowerCase() : '';
+  if (s.includes('discord')) return '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.211.375-.445.865-.607 1.255a18.27 18.27 0 0 0-5.487 0c-.163-.39-.399-.88-.61-1.255a.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.873-1.295 1.226-1.994a.076.076 0 0 0-.042-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.294.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.009c.12.098.246.198.373.295a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.076.076 0 0 0-.041.107c.359.698.77 1.364 1.225 1.994a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.056c.44-4.408-.731-8.941-3.091-12.66a.06.06 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-.965-2.157-2.156 0-1.193.93-2.157 2.157-2.157 1.226 0 2.157.964 2.157 2.157 0 1.191-.931 2.156-2.157 2.156zm7.975 0c-1.183 0-2.157-.965-2.157-2.156 0-1.193.93-2.157 2.157-2.157 1.226 0 2.157.964 2.157 2.157 0 1.191-.931 2.156-2.157 2.156z"/></svg>';
+  if (s.includes('steam')) return '<img src="steam.png" alt="Steam">';
+  if (s.includes('tiktok')) return '🎵';
+  if (s.includes('instagram')) return '📸';
+  return '🔗';
+}
+function buildLinks(){
+  linksContainer.innerHTML = '';
+  CONFIG.links.forEach((link, idx)=>{
+    const a = document.createElement('a');
+    a.className = 'link-btn';
+    const titleLower = link.title ? link.title.toLowerCase() : '';
+    if (titleLower.includes('discord')) a.classList.add('discord');
+    if (titleLower.includes('steam')) a.classList.add('steam');
+    a.href = link.url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.innerHTML = `<span class="link-icon">${iconForTitle(link.title)}</span><span class="link-text">${link.title}</span>`;
+    setTimeout(()=> a.classList.add('entered'), 80 * idx);
+    a.addEventListener('click',(ev)=>{
+      const rect = a.getBoundingClientRect();
+      const ripple = document.createElement('span');
+      ripple.className='ripple';
+      const size = Math.max(rect.width,rect.height)*2;
+      ripple.style.width = ripple.style.height = size+'px';
+      ripple.style.left = (ev.clientX-rect.left-size/2)+'px';
+      ripple.style.top = (ev.clientY-rect.top-size/2)+'px';
+      a.appendChild(ripple);
+      setTimeout(()=>ripple.remove(),800);
+    });
+    linksContainer.appendChild(a);
+  });
+}
+buildLinks();
+
+// -------- enter overlay behaviour --------
+enterBtn.addEventListener('click', ()=>{
+  enterOverlay.classList.add('hide');
+  profileCard.style.opacity = 1;
+  profileCard.style.transform = 'translateY(0)';
+  try { usernameEl.classList.add('play'); } catch(e){}
+
+  // Initialize background media on first user interaction (deferred load)
+  try{
+    const isVideo = !!CONFIG.backgroundVideo;
+    if (isVideo && bgVideo){
+      if (!bgVideo.src || !bgVideo.src.includes(CONFIG.backgroundVideo)) {
+        bgVideo.src = CONFIG.backgroundVideo;
+      }
+      bgVideo.style.display = '';
+      if (bgImage) bgImage.style.display = 'none';
+    } else if (bgImage) {
+      if (!bgImage.src || !bgImage.src.includes(CONFIG.backgroundImage)) {
+        bgImage.src = CONFIG.backgroundImage;
+      }
+      bgImage.style.display = '';
+      if (bgVideo) bgVideo.style.display = 'none';
+    }
+  }catch(e){/* ignore */}
+
+  if (bgVideo) { try { const isMutedPref = localStorage.getItem('profile_muted')==='1'; bgVideo.volume=0.0; const targetVolume=0.45; const step=0.05; const fadeInterval=100; bgVideo.play().catch(()=>{}); if(!isMutedPref){ bgVideo.muted=false; const fade=setInterval(()=>{ try{ bgVideo.volume=Math.min(targetVolume,bgVideo.volume+step); } catch(e){} if(bgVideo.volume>=targetVolume) clearInterval(fade); }, fadeInterval); } else bgVideo.muted=true;} catch(e){console.warn(e);} }
+  if (bgAudio) { try { const isMutedPref = localStorage.getItem('profile_muted')==='1'; bgAudio.volume=0.0; const tgt=0.35; bgAudio.play().catch(()=>{}); if(!isMutedPref){ bgAudio.muted=false; const fadeA=setInterval(()=>{ try{ bgAudio.volume=Math.min(tgt,bgAudio.volume+0.04); } catch(e){} if(bgAudio.volume>=tgt) clearInterval(fadeA); },120); } else bgAudio.muted=true;} catch(e){} }
+});
+enterOverlay.addEventListener('click', ()=>enterBtn.click());
+
+// -------- custom cursor --------
+// smoother cursor with trailing effect
+let _targetX = window.innerWidth/2, _targetY = window.innerHeight/2;
+let _currentX = _targetX, _currentY = _targetY;
+window.addEventListener('mousemove',(e)=>{ _targetX = e.clientX; _targetY = e.clientY; });
+function _cursorLoop(){
+  _currentX += (_targetX - _currentX) * 0.18;
+  _currentY += (_targetY - _currentY) * 0.18;
+  try{ cursorDot.style.left = _currentX + 'px'; cursorDot.style.top = _currentY + 'px'; }catch(e){}
+  requestAnimationFrame(_cursorLoop);
+}
+requestAnimationFrame(_cursorLoop);
+// hover interactions: scale cursor when over link buttons
+document.addEventListener('mouseover',(e)=>{ if (e.target.closest && e.target.closest('.link-btn')) cursorDot.classList.add('hover'); });
+document.addEventListener('mouseout',(e)=>{ if (e.target.closest && e.target.closest('.link-btn')) cursorDot.classList.remove('hover'); });
+// click pulse
+document.addEventListener('click',()=>{ cursorDot.classList.add('click'); setTimeout(()=>cursorDot.classList.remove('click'),420); });
+if(/Mobi|Android/i.test(navigator.userAgent)) cursorDot.style.display='none';
+window.addEventListener('keydown',(ev)=>{ if(ev.key.toLowerCase()==='e') enterOverlay.classList.toggle('hide'); });
+
+// expose config
+window._PROFILE_CONFIG=CONFIG;
+
+// -------- DISCORD STATUS (Lanyard) --------
+const discordDot = document.getElementById('discordDot');
+const discordText = document.getElementById('discordText');
+async function updateDiscordStatus(){
+  try{
+    const res = await fetch(`https://api.lanyard.rest/v1/users/${CONFIG.discordId}`);
+    const payload = await res.json();
+    if(!payload || !payload.data) throw new Error('no data');
+    const data = payload.data;
+    const status = (data.discord_status || 'offline').toLowerCase();
+    discordText.textContent = status.toUpperCase();
+    const colors = { online:'#43b581', idle:'#f7b500', dnd:'#f04747', offline:'#747f8d' };
+    discordDot.style.background = colors[status] || colors.offline;
+    if(data.discord_user && data.discord_user.id && data.discord_user.avatar){
+      const id=data.discord_user.id;
+      const av=data.discord_user.avatar;
+      avatarImg.src=`https://cdn.discordapp.com/avatars/${id}/${av}.png?size=512`;
+    }
+  } catch(err){ console.warn('Lanyard error',err); discordText.textContent='UNAVAILABLE'; discordDot.style.background='#747f8d'; }
+}
+updateDiscordStatus();
+setInterval(updateDiscordStatus,30000);
+</script>
+</body>
+</html>
+
+</html>
